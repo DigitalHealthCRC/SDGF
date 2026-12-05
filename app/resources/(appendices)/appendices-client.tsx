@@ -9,6 +9,9 @@ import { PageShell } from "@/components/page-shell";
 import { RoleBadge } from "@/src/components/RoleBadge";
 import { RoleLegend } from "@/src/components/RoleLegend";
 import { filterAppendixResources, type AppendixResourceType } from "@/src/lib/resource-filters";
+import { appendixFileHref, dataSharingAgreementTemplate } from "@/src/lib/downloads";
+
+type TemplateFile = { label: string; filename: string }
 
 const cardGradients = [
   "from-chart-1/20 to-chart-1/5",
@@ -47,7 +50,14 @@ export function AppendicesClient({ appendices }: AppendicesClientProps) {
     setStep("all")
   }
 
-  const templates = [
+  const templates: Array<{
+    title: string
+    description: string
+    format: string
+    icon: typeof FileText
+    step: string
+    files?: TemplateFile[]
+  }> = [
     {
       title: "Use Case Assessment Template",
       description: "Structured template for documenting use case eligibility and public benefit assessment",
@@ -85,10 +95,14 @@ export function AppendicesClient({ appendices }: AppendicesClientProps) {
     },
     {
       title: "Data Sharing Agreement (DSA)",
-      description: "Legal template for establishing data sharing terms and obligations",
-      format: "DOCX",
+      description: `Legal template for establishing data sharing terms and obligations (${dataSharingAgreementTemplate.version})`,
+      format: "DOCX / PDF",
       icon: FileText,
       step: "Step 5",
+      files: [
+        { label: "Download Word", filename: dataSharingAgreementTemplate.docxFilename },
+        { label: "Download PDF", filename: dataSharingAgreementTemplate.pdfFilename },
+      ],
     },
     {
       title: "Data Use Agreement (DUA)",
@@ -233,7 +247,7 @@ export function AppendicesClient({ appendices }: AppendicesClientProps) {
                 )}
                 {appendix.pdfFilename && (
                   <a
-                    href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/appendices_pdf/${encodeURIComponent(appendix.pdfFilename)}`}
+                    href={appendixFileHref(appendix.pdfFilename)}
                     download
                     onClick={(e) => {
                       e.stopPropagation()
@@ -242,6 +256,19 @@ export function AppendicesClient({ appendices }: AppendicesClientProps) {
                   >
                     <Download className="h-4 w-4" />
                     Download PDF
+                  </a>
+                )}
+                {appendix.docxFilename && (
+                  <a
+                    href={appendixFileHref(appendix.docxFilename)}
+                    download
+                    onClick={(e) => {
+                      e.stopPropagation()
+                    }}
+                    className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-primary transition-colors pointer-events-auto"
+                  >
+                    <Download className="h-4 w-4" />
+                    Download Word
                   </a>
                 )}
               </div>
@@ -283,10 +310,26 @@ export function AppendicesClient({ appendices }: AppendicesClientProps) {
                   </div>
                 </div>
               </div>
-              <button className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-medium">
-                <Download className="w-4 h-4" />
-                Download
-              </button>
+              {template.files ? (
+                <div className="flex flex-col gap-2">
+                  {template.files.map((file) => (
+                    <a
+                      key={file.filename}
+                      href={appendixFileHref(file.filename)}
+                      download
+                      className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-medium"
+                    >
+                      <Download className="w-4 h-4" />
+                      {file.label}
+                    </a>
+                  ))}
+                </div>
+              ) : (
+                <button className="w-full flex items-center justify-center gap-2 px-4 py-2 bg-primary text-primary-foreground rounded-lg hover:bg-primary/90 transition-colors font-medium">
+                  <Download className="w-4 h-4" />
+                  Download
+                </button>
+              )}
             </div>
           )
         })}

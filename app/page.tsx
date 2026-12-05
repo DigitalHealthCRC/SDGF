@@ -5,6 +5,7 @@ import { ArrowRight, Download, FileSearch, Users, Shield, FlaskConical, CheckCir
 
 import { AuroraBackground } from "@/components/aurora-background"
 import { RoleBadge } from "@/src/components/RoleBadge"
+import { appendixFileHref, frameworkDownload } from "@/src/lib/downloads"
 
 const personaCards = [
   {
@@ -63,7 +64,7 @@ export default function Home() {
         <AuroraBackground />
         <div className="relative z-10 text-center px-6 py-16 md:py-20">
           <h1 className="text-4xl md:text-5xl font-bold mb-4 text-balance">
-            Synthetic Health Data Governance Framework <span className="text-2xl md:text-3xl text-white/50 font-normal">(DRAFT v1.02)</span>
+            Synthetic Health Data Governance Framework <span className="text-2xl md:text-3xl text-white/50 font-normal">({frameworkDownload.version})</span>
           </h1>
           <p className="text-xl text-white/80 max-w-3xl mx-auto text-pretty">
             A comprehensive governance framework for safely, legally, and ethically generating and using synthetic health data in Australia.
@@ -84,7 +85,7 @@ export default function Home() {
               Find The Right Appendix
             </Link>
             <a
-              href={`${process.env.NEXT_PUBLIC_BASE_PATH || ""}/appendices_pdf/${encodeURIComponent("SynD Synthetic Health Data Governance Framework (SHDGF)_Draft v1.02.pdf")}`}
+              href={appendixFileHref(frameworkDownload.pdfFilename)}
               download
               className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-white/20 bg-white/10 px-6 py-3 text-sm font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 sm:w-auto"
             >

@@ -15,11 +15,12 @@ export type AppendixRecord = {
   roles: string[]
   roleDetails: Partial<Record<string, string[]>>
   pdfFilename?: string
+  docxFilename?: string
 }
 
 const readAppendices = (): AppendixRecord[] =>
   appendices
-    .map((appendix) => ({
+    .map((appendix): AppendixRecord => ({
       id: appendix.slug,
       number: appendix.number,
       title: appendix.title,
@@ -41,6 +42,7 @@ const readAppendices = (): AppendixRecord[] =>
         roles: [],
         roleDetails: {},
         pdfFilename: frameworkDownload.pdfFilename,
+        docxFilename: frameworkDownload.docxFilename,
         component: undefined,
         type: undefined,
       },

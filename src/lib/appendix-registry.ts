@@ -156,13 +156,7 @@ export const appendices = Object.entries(rawAppendices)
   })
   .sort((a, b) => a.number - b.number)
 
-export const frameworkDownload = {
-  id: "full-framework",
-  number: 12,
-  title: "Synthetic Health Data Governance Framework",
-  purpose: "The complete governance framework document (Draft v1.02).",
-  pdfFilename: "SynD Synthetic Health Data Governance Framework (SHDGF)_Draft v1.02.pdf",
-}
+export { frameworkDownload } from "@/src/lib/downloads"
 
 export const getAppendixDefinitionBySlug = (slug: string) => appendices.find((appendix) => appendix.slug === slug)
 
